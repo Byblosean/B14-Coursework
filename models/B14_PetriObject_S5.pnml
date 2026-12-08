@@ -1,0 +1,358 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="New-PetriNet" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>New PetriNet</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Generator A</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject height="158" index="0" name="Generator A" priority="0" width="276" x="300" y="53" />
+      </toolspecific>
+      <place id="p-a-dc5e5637">
+        <name>
+          <text>Генератор A</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="368" y="143" />
+        </graphics>
+      </place>
+      <transition id="t-a-03d69578">
+        <name>
+          <text>Надходження A</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="508" y="143" />
+        </graphics>
+      </transition>
+      <referencePlace id="ref_object0_p-a-05800af9" ref="p-a-05800af9">
+        <name>
+          <text>Черга A</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <referenceRole>representative</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="725" y="142" />
+        </graphics>
+      </referencePlace>
+      <arc id="arc-c11e5979" source="p-a-dc5e5637" target="t-a-03d69578">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-62f98247" source="t-a-03d69578" target="p-a-dc5e5637">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="larc_1" source="t-a-03d69578" target="ref_object0_p-a-05800af9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Generator B</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject height="158" index="1" name="Generator B" priority="0" width="276" x="300" y="255" />
+      </toolspecific>
+      <place id="p-b-0d848230">
+        <name>
+          <text>Генератор B</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="368" y="345" />
+        </graphics>
+      </place>
+      <transition id="t-b-916e2401">
+        <name>
+          <text>Надходження B</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>14.285714285714286</timeDelay>
+          <delayMeanValue>14.285714285714286</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="508" y="345" />
+        </graphics>
+      </transition>
+      <referencePlace id="ref_object1_p-b-235932ee" ref="p-b-235932ee">
+        <name>
+          <text>Черга B</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <referenceRole>representative</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="725" y="342" />
+        </graphics>
+      </referencePlace>
+      <arc id="arc-6a67b692" source="p-b-0d848230" target="t-b-916e2401">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-52fd8123" source="t-b-916e2401" target="p-b-0d848230">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="larc_2" source="t-b-916e2401" target="ref_object1_p-b-235932ee">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Generator C</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject height="158" index="2" name="Generator C" priority="0" width="276" x="300" y="453" />
+      </toolspecific>
+      <place id="p-c-30e25e87">
+        <name>
+          <text>Генератор C</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="368" y="543" />
+        </graphics>
+      </place>
+      <transition id="t-c-41f66b86">
+        <name>
+          <text>Надходження C</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>16.666666666666668</timeDelay>
+          <delayMeanValue>16.666666666666668</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="508" y="543" />
+        </graphics>
+      </transition>
+      <referencePlace id="ref_object2_p-c-9b54950e" ref="p-c-9b54950e">
+        <name>
+          <text>Черга C</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <referenceRole>representative</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="725" y="542" />
+        </graphics>
+      </referencePlace>
+      <arc id="arc-832d4a41" source="p-c-30e25e87" target="t-c-41f66b86">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b35ab29f" source="t-c-41f66b86" target="p-c-30e25e87">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="larc_0" source="t-c-41f66b86" target="ref_object2_p-c-9b54950e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Processing System</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject height="561" index="3" name="Processing System" priority="0" width="580" x="657" y="49" />
+      </toolspecific>
+      <place id="p-c-9b54950e">
+        <name>
+          <text>Черга C</text>
+        </name>
+        <graphics>
+          <position x="725" y="542" />
+        </graphics>
+      </place>
+      <place id="p-c-b6bee44f">
+        <name>
+          <text>Виконано C</text>
+        </name>
+        <graphics>
+          <position x="1169" y="542" />
+        </graphics>
+      </place>
+      <place id="p-b-34a00f1e">
+        <name>
+          <text>Виконано B</text>
+        </name>
+        <graphics>
+          <position x="869" y="432" />
+        </graphics>
+      </place>
+      <place id="p-b-235932ee">
+        <name>
+          <text>Черга B</text>
+        </name>
+        <graphics>
+          <position x="725" y="342" />
+        </graphics>
+      </place>
+      <place id="p-280d4517">
+        <name>
+          <text>Вільна пам’ять</text>
+        </name>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+        <graphics>
+          <position x="1054" y="337" />
+        </graphics>
+      </place>
+      <place id="p-a-05800af9">
+        <name>
+          <text>Черга A</text>
+        </name>
+        <graphics>
+          <position x="725" y="142" />
+        </graphics>
+      </place>
+      <place id="p-a-4b712971">
+        <name>
+          <text>Виконано A</text>
+        </name>
+        <graphics>
+          <position x="1169" y="142" />
+        </graphics>
+      </place>
+      <transition id="t-a-516ff343">
+        <name>
+          <text>Обробка A</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>4.0</timeDelay>
+          <delayMeanValue>4.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="870" y="139" />
+        </graphics>
+      </transition>
+      <transition id="t-c-9540f845">
+        <name>
+          <text>Обробка C</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
+          <priority>3</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="865" y="540" />
+        </graphics>
+      </transition>
+      <transition id="t-b-43bb7739">
+        <name>
+          <text>Обробка B</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="863" y="330" />
+        </graphics>
+      </transition>
+      <arc id="arc-4ccb73b1" source="p-a-05800af9" target="t-a-516ff343">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-0209b81c" source="p-280d4517" target="t-a-516ff343">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-af059ef2" source="p-c-9b54950e" target="t-c-9540f845">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-8b0dafc3" source="p-280d4517" target="t-c-9540f845">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b43f369e" source="p-b-235932ee" target="t-b-43bb7739">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-2a696b7d" source="p-280d4517" target="t-b-43bb7739">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-5399689c" source="t-a-516ff343" target="p-280d4517">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b20bb2de" source="t-a-516ff343" target="p-a-4b712971">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-4dd86321" source="t-c-9540f845" target="p-280d4517">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="arc-86fb1e7c" source="t-c-9540f845" target="p-c-b6bee44f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-6ce50661" source="t-b-43bb7739" target="p-280d4517">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-305bf6d8" source="t-b-43bb7739" target="p-b-34a00f1e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.3.0">
+      <petriObjectLinks>
+        <link quantity="1" sourceElement="0" sourceElementId="t-c-41f66b86" sourceObject="2" targetElement="0" targetElementId="p-c-9b54950e" targetObject="3" type="transitionToPlace" />
+        <link quantity="1" sourceElement="0" sourceElementId="t-a-03d69578" sourceObject="0" targetElement="5" targetElementId="p-a-05800af9" targetObject="3" type="transitionToPlace" />
+        <link quantity="1" sourceElement="0" sourceElementId="t-b-916e2401" sourceObject="1" targetElement="3" targetElementId="p-b-235932ee" targetObject="3" type="transitionToPlace" />
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>

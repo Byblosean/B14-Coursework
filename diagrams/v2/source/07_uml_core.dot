@@ -1,0 +1,23 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+node [shape=record,style=filled,fillcolor="white",fontsize=11]; rankdir=TB;
+model [label="{PetriObjectModel|− objects : PetriObject[]\l− random : Random\l+ Time : double\l|+ Run(horizon)\l− Transform()\l+ OnInterval\l+ OnStableState\l}",fillcolor="#eaf1f7"];
+obj [label="{PetriObject|+ Net : PetriNet\l+ Enabled : bool\l+ NextTime : double\l|~ Output(time, random)\l~ Input(time, random, budget) : int\l}"];
+net [label="{PetriNet|+ Name : string\l+ Places : IReadOnlyList\l+ Transitions : IReadOnlyList\l}"];
+trans [label="{PetriTransition|+ Name : string\l+ Priority : int\l+ Inputs, Outputs, Inhibitors : IReadOnlyList\l+ Active : int\l+ NextTime : double\l+ Enabled : bool\l+ Started, Completed : long\l− buffer : PriorityQueue\l|~ Enter(time)\l~ Exit(time)\l+ OnStart, OnFinish\l}"];
+place [label="{PetriPlace|+ Name : string\l+ Marking : int\l|~ Change(delta)\l}"];
+arc [label="{«record» Arc|+ Place : PetriPlace\l+ Weight : int\l}"];
+firing [label="{«record struct» Firing|+ Id : long\l+ Start : double\l+ End : double\l}"];
+model->obj [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="1..*"];
+obj->net [arrowhead=none,headlabel="1"];
+net->trans [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="0..*"];
+net->place [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="0..*",label="спільні позиції"];
+trans->arc [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+arc->place [headlabel="1",arrowhead=vee];
+trans->firing [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+{rank=same;trans;place;} {rank=same;arc;firing;}
+
+}

@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+rankdir=TB;
+{rank=same; a [label="Потік A\nλA = 0,20 хв⁻¹"]; b [label="Потік B\nλB = 0,07 хв⁻¹"]; c [label="Потік C\nλC = 0,06 хв⁻¹"];}
+subgraph cluster_sys { label="Інформаційна система"; labeljust=l; color="#8da1b2"; style=rounded;
+{rank=same; qa [label="Черга A (FIFO)"]; qb [label="Черга B (FIFO)"]; qc [label="Черга C (FIFO)"];}
+d [label="Диспетчер\nСтратегія S1–S5; вибір серед допустимих завдань",fillcolor="#eaf1f7"];
+p [label="Обробка завдань\nA: 1 од.; B: 1 од.; C: усі M од.",fillcolor="#eaf4ee"];
+m [label="Спільний ресурс пам’яті\nM = 2 (базова модель)",shape=box];
+qa->d; qb->d; qc->d; d->p [label="дозвіл на запуск"]; {rank=same;p;m;} m->p [dir=both,label="виділення / повернення"];
+}
+a->qa; b->qb; c->qc;
+out [label="Виконані завдання A, B, C",shape=oval]; p->out;
+
+}

@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "source_sha256": "727511043369b87964c0417cea10dcfbf55fa9552ba8ce3c1fca27d36dd63000",
+    "plan_sha256": "bd30f70b6b11f6dce8f7d7f7eb0cb3faf519e95280cdcf671bfcba84e71cef53",
+    "count": 3640,
+    "dotnet": "10.0.400"
+  },
+  "runs": 3640,
+  "windows": 262800,
+  "phase_counts": {
+    "Critical": 1650,
+    "Sensitivity": 1050,
+    "Reservation": 540,
+    "Capacity5": 400
+  },
+  "trace": [
+    {
+      "Strategy": "S3",
+      "Rows": 521,
+      "ReservedStableStates": 13,
+      "CStarts": 16,
+      "Violations": 0
+    },
+    {
+      "Strategy": "S4",
+      "Rows": 521,
+      "ReservedStableStates": 12,
+      "CStarts": 16,
+      "Violations": 0
+    },
+    {
+      "Strategy": "S5",
+      "Rows": 521,
+      "ReservedStableStates": 12,
+      "CStarts": 16,
+      "Violations": 0
+    }
+  ],
+  "maximum_absolute_residuals": {
+    "wait_area": 1.1205673217773438e-05,
+    "residence_area": 1.1086463928222656e-05,
+    "window_queue_area": 9.179115295410156e-06,
+    "window_busy_area": 1.4551915228366852e-11,
+    "utilization": 1.3988810110276972e-14
+  },
+  "tests_passed": 29,
+  "replay_passed": 40,
+  "source_hash_matches_merged_original_and_patches": true,
+  "plan_matches_run_v2_script": true,
+  "source_files": 9
+}

@@ -1,0 +1,12 @@
+{
+  "pilot": 900,
+  "main": 3200,
+  "additional": 746,
+  "warmup": 1040,
+  "capacity_new": 1200,
+  "total": 7086,
+  "max_chebyshev_pct": 14.785291400703665,
+  "max_t_half_pct": 6.5806108474730145,
+  "max_required_shortfall": -2,
+  "checks": "No missing values, duplicate keys, job-balance, queue-sum or utilization violations in full datasets."
+}

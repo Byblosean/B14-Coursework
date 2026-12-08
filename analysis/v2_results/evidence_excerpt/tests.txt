@@ -1,0 +1,31 @@
+PASS Horizon and multichannel
+PASS Completion exactly at horizon
+PASS Shared place across objects
+PASS Priority and weighted resource
+PASS Zero delay
+PASS No arrivals
+PASS B14 S1 invariants
+PASS B14 S2 invariants
+PASS B14 S3 invariants
+PASS B14 S4 invariants
+PASS B14 S5 invariants
+PASS Seed reproducibility
+PASS B14 S1 deterministic conflict
+PASS B14 S2 deterministic conflict
+PASS B14 S3 deterministic conflict
+PASS B14 S4 deterministic conflict
+PASS B14 S5 deterministic conflict
+PASS A and B can run simultaneously
+PASS C waits without preemption, then starts when all memory is free
+PASS Blocked C does not reserve a free memory unit
+PASS Equal priority can choose either transition
+PASS All due outputs precede inputs across objects
+PASS Trace does not alter results
+PASS Reservation blocks new A/B but does not preempt
+PASS Reservation S3 invariants
+PASS Reservation S4 invariants
+PASS Reservation S5 invariants
+PASS Diagnostics do not change original statistics
+PASS Invalid reservation strategy rejected
+All 29 tests passed.
+

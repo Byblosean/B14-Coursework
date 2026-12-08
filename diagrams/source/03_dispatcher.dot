@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+rankdir=TB;
+start [shape=oval,label="Надходження або завершення\nобробки завдання"];
+state [label="Оновити черги та вільну пам’ять"];
+enabled [label="Є допустимий клас?\nQᵢ > 0 і Mвіл ≥ wᵢ",shape=diamond,fillcolor="#eaf1f7"];
+priority [label="Визначити максимальний пріоритет\nсеред допустимих класів"];
+tie [shape=diamond,label="Кілька класів\nз цим пріоритетом?",fillcolor="#eaf1f7"];
+rand [label="Вибрати один клас\nрівноймовірно"];
+first [label="Вибрати єдиний клас"];
+reserve [label="Взяти перше завдання класу (FIFO);\nвиділити wᵢ одиниць пам’яті;\nрозпочати обробку",fillcolor="#eaf4ee"];
+end [shape=oval,label="Очікувати наступної події"];
+start->state->enabled; enabled->priority [label="так"]; enabled->end [label="ні"]; priority->tie; tie->rand [label="так"]; tie->first [label="ні"]; {rank=same;rand;first;} rand->reserve;first->reserve;reserve->enabled [constraint=false,label="повторити"];
+
+}

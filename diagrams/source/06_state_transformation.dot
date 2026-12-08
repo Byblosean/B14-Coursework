@@ -1,0 +1,21 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+rankdir=TB;
+start [shape=oval,label="Transform(t)"];
+budget [label="Встановити ліміт запусків\nу поточний момент часу"];
+out [label="Eout: випадковий порядок об’єктів\nз NextTime = t; завершити всі\nналежні переходи в момент t",fillcolor="#eaf1f7"];
+en [shape=diamond,label="Існує об’єкт\nз дозволеним переходом?"];
+pass [label="Випадковий порядок об’єктів;\nдля кожного дозволеного — Input(t)"];
+local [label="Ein: доки є дозволені переходи,\nвибирати максимальний пріоритет,\nза рівності — випадковий перехід;\nEnter(t), зменшити ліміт",fillcolor="#eaf4ee"];
+limit [shape=diamond,label="Ліміт вичерпано?"];
+error [shape=oval,label="Виняток: можливий\nцикл нульового часу",fillcolor="#f8eeee"];
+zero [shape=diamond,label="Існує NextTime = t?"];
+inv [label="OnStableState(t)\nПеревірка інваріантів; запис за потреби"];
+end [shape=oval,label="Повернення до Run"];
+start->budget->out->en; en->pass [label="так"];pass->local;local:w->en:w [constraint=false,label="наступний прохід"];local->error [style=dashed,label="перевищено ліміт\nу Input"];
+en->limit [label="ні"];limit->error [label="так"];limit->zero [label="ні"];zero:e->out:e [constraint=false,label="так: нульова затримка"];zero->inv [label="ні"];inv->end;
+
+}

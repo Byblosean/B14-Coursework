@@ -1,0 +1,21 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+node [shape=record,style=filled,fillcolor="white",fontsize=11];rankdir=TB;
+p [label="{«record» SimulationParameters|+ Horizon, Warmup, Scale : double\l+ Capacity, Seed : int\l+ Strategy : PriorityStrategy\l+ ReserveForC : bool\l+ ArrivalRates, ServiceRates : double[]\l+ Priorities : int[]\l}"];
+s [label="{«enum» PriorityStrategy|S1, S2, S3, S4, S5}"];
+b [label="{B14Model|+ Parameters : SimulationParameters\l+ Queues, Done : PetriPlace[]\l+ Memory : PetriPlace\l+ Arrivals, Services : PetriTransition[]\l+ Engine : PetriObjectModel\l+ Statistics : StatisticsCollector\l|+ Run() : SimulationResult\l+ VerifyInvariants()\l}",fillcolor="#eaf1f7"];
+engine [label="{PetriObjectModel|+ Run(horizon)\l+ OnInterval, OnStableState\l}"];
+collector [label="{StatisticsCollector|− waiting : Queue[]\l− inService : Dictionary[]\l− queueArea, busyArea : double[]\l− waitSum, residenceSum : double[]\l|− Observe(from, to)\l+ Result() : SimulationResult\l}"];
+trace [label="{EventTrace|− model : B14Model\l− writer : TextWriter\l− sequence : long\l|− Write(time, phase, obj, t, f)\l}"];
+result [label="{«record» SimulationResult|+ Horizon, Warmup, Scale : double\l+ Seed, Capacity : int\l+ Strategy : PriorityStrategy\l+ Utilization, MeanQueue : double\l+ MeanWait, MeanResidence : double?\l+ Classes : IReadOnlyList\l}"];
+cls [label="{«record» ClassResult|+ Class : string\l+ Arrivals, Completed : long\l+ WaitingAtEnd, BusyAtEnd : int\l+ MeanQueue, MeanBusy : double\l+ WaitSamples, ResidenceSamples : long\l+ MeanWait, MeanResidence, MeanService : double?\l}"];
+rng [label="{«static» RandomDelay|+ Exponential(rate, seed) : Func\l}"];
+b->rng [style=dashed,arrowhead=vee,label="використовує"];p->s [style=dashed,arrowhead=vee];b->p [arrowhead=vee];b->engine [dir=both,arrowtail=diamond,arrowhead=none];b->collector [dir=both,arrowtail=diamond,arrowhead=none];collector->b [arrowhead=vee,constraint=false];trace->b [arrowhead=vee];
+diag [label="{RunDiagnostics|+ Windows : List\l|− Observe(from, to)\l+ Result() : ClassDiagnostics[]\l}"];
+diag->b [arrowhead=vee];collector->result [style=dashed,arrowhead=vee,label="створює"];result->cls [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="3"];
+{rank=same;engine;collector;}
+
+}

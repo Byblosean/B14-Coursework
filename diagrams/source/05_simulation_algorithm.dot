@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.40", fontname="Liberation Sans", fontsize=14];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7f9", color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=12, margin="0.12,0.09"];
+ edge [color="#4c6374", fontcolor="#203344", fontname="Liberation Sans", fontsize=11, arrowsize=0.7];
+
+rankdir=TB;
+start [shape=oval,label="Початок Run(H)"];
+init [label="t = 0; Transform()\nПочаткові маркірування задано\nпід час створення моделі"];
+cond [shape=diamond,label="t < H?",fillcolor="#eaf1f7"];
+next [label="tₙ = min NextTime(obj)\nb = min(tₙ, H)"];
+stat [label="OnInterval(t, b)\nНакопичити інтеграли статистики\nз урахуванням Tпп"];
+advance [label="t = b"];
+check [shape=diamond,label="tₙ > H?",fillcolor="#eaf1f7"];
+transform [label="Transform()\nEout → Ein → перевірка стану",fillcolor="#eaf4ee"];
+finish [shape=oval,label="Завершення Run(H)\nОбчислення Statistics.Result()"];
+start->init->cond; cond->next [label="так"]; cond->finish [label="ні"]; next->stat->advance->check; check->finish [label="так"]; check->transform [label="ні"]; transform->cond [constraint=false];
+
+}
